@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>WUAB Iconify | Free Icons for Developers — SVG, React, Vue, Font Awesome</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #ffffff;
+      --surface: #fafbfc;
+      --text-primary: #0a0c10;
+      --text-secondary: #4a5568;
+      --accent: #7c3aed;
+      --accent-glow: #6d28d9;
+      --accent-soft: #ede9fe;
+      --border: #e9eef3;
+      --card-shadow: 0 8px 20px rgba(0, 0, 0, 0.03);
+      --code-bg: #1e1e2f;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --transition: all 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    }
+
+    body.dark {
+      --bg: #09090b;
+      --surface: #18181b;
+      --text-primary: #fafafa;
+      --text-secondary: #a1a1aa;
+      --accent: #a78bfa;
+      --accent-soft: #2e2a4a;
+      --border: #27272a;
+      --card-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+      --code-bg: #0f0f12;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text-primary);
+      transition: var(--transition);
+    }
+
+    /* glassmorphic header */
+    .glass-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(16px);
+      background: rgba(var(--bg-rgb), 0.8);
+      border-bottom: 1px solid var(--border);
+      padding: 0 5%;
+    }
+    .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .logo {
+      font-size: 28px;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--accent), #f97316);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo-badge {
+      background: var(--accent-soft);
+      font-size: 10px;
+      padding: 2px 10px;
+      border-radius: 40px;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .nav-links { display: flex; gap: 28px; }
+    .nav-links a { text-decoration: none; font-weight: 500; color: var(--text-secondary); transition: var(--transition); }
+    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+    .theme-toggle {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 40px;
+      padding: 8px 20px;
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    /* hero with stats */
+    .hero {
+      text-align: center;
+      padding: 56px 5% 40px;
+      background: radial-gradient(circle at 10% 30%, var(--accent-soft) 0%, var(--bg) 80%);
+    }
+    .hero h1 { font-size: 3.3rem; font-weight: 800; letter-spacing: -0.02em; }
+    .hero-stats { display: flex; justify-content: center; gap: 32px; margin: 28px 0 12px; flex-wrap: wrap; }
+    .stat-card {
+      background: var(--surface);
+      padding: 10px 28px;
+      border-radius: 60px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      backdrop-filter: blur(4px);
+    }
+
+    /* advanced filter */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      padding: 20px 5%;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+    }
+    .search-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 56px;
+      padding: 8px 20px;
+      min-width: 280px;
+    }
+    .search-wrapper input {
+      background: transparent;
+      border: none;
+      outline: none;
+      font-size: 0.95rem;
+      width: 220px;
+      color: var(--text-primary);
+    }
+    .filter-group { display: flex; gap: 10px; flex-wrap: wrap; }
+    .filter-chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 8px 22px;
+      border-radius: 40px;
+      font-weight: 500;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .filter-chip.active, .filter-chip:hover { background: var(--accent); color: white; border-color: var(--accent); }
+
+    /* icons grid with animations */
+    .icons-section { padding: 48px 5%; }
+    .grid-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 32px; flex-wrap: wrap; gap: 12px; }
+    .icons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 24px;
+    }
+    .icon-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 24px 12px;
+      text-align: center;
+      transition: all 0.25s;
+      cursor: pointer;
+      position: relative;
+      backdrop-filter: blur(2px);
+    }
+    .icon-card:hover { transform: translateY(-6px); border-color: var(--accent); box-shadow: 0 20px 30px -12px rgba(0,0,0,0.15); }
+    .icon-preview { font-size: 48px; color: var(--accent); margin-bottom: 12px; transition: transform 0.2s; display: inline-block; }
+    .icon-card:hover .icon-preview { transform: scale(1.08); }
+    .icon-name { font-size: 13px; font-weight: 600; margin: 8px 0 4px; }
+    .icon-tags { font-size: 9px; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.5px; }
+    .copy-hint {
+      position: absolute;
+      bottom: 10px;
+      right: 12px;
+      font-size: 10px;
+      opacity: 0;
+      transition: opacity 0.2s;
+      background: var(--accent);
+      color: white;
+      padding: 2px 10px;
+      border-radius: 40px;
+    }
+    .icon-card:hover .copy-hint { opacity: 1; }
+
+    /* advanced modal with format tabs */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      visibility: hidden;
+      opacity: 0;
+      transition: 0.2s;
+    }
+    .modal-overlay.active { visibility: visible; opacity: 1; }
+    .icon-modal {
+      background: var(--surface);
+      border-radius: 32px;
+      padding: 28px;
+      width: 90%;
+      max-width: 560px;
+      border: 1px solid var(--border);
+      box-shadow: 0 30px 40px rgba(0,0,0,0.2);
+    }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+    .format-tabs { display: flex; gap: 12px; margin: 16px 0; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+    .format-tab {
+      background: none;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 40px;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text-secondary);
+    }
+    .format-tab.active { background: var(--accent); color: white; }
+    .code-display {
+      background: var(--code-bg);
+      padding: 18px;
+      border-radius: 20px;
+      font-family: 'Monaco', monospace;
+      font-size: 13px;
+      color: #e2e8f0;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-all;
+      margin: 16px 0;
+      max-height: 220px;
+    }
+    .copy-btn-modal {
+      background: var(--accent);
+      border: none;
+      padding: 12px;
+      border-radius: 60px;
+      color: white;
+      font-weight: 700;
+      width: 100%;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .toast-msg {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--accent);
+      color: white;
+      padding: 12px 28px;
+      border-radius: 60px;
+      z-index: 300;
+      opacity: 0;
+      transition: opacity 0.2s;
+      pointer-events: none;
+      font-weight: 500;
+    }
+    footer {
+      text-align: center;
+      padding: 32px;
+      border-top: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 13px;
+    }
+    @media (max-width: 700px) {
+      .filter-bar { flex-direction: column; align-items: stretch; }
+      .icons-grid { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+
+<div class="glass-nav">
+  <div class="nav-container">
+    <div class="logo">
+      <i class="fas fa-crown"></i> WUAB Iconify 
+      <span class="logo-badge">v3.0 · PRO free</span>
+    </div>
+    <div class="nav-links">
+      <a href="#" class="active">Explore</a>
+      <a href="#">Kit</a>
+      <a href="#">API</a>
+      <a href="#">Docs</a>
+    </div>
+    <div class="header-actions">
+      <button class="theme-toggle" id="darkModeToggle"><i class="fas fa-adjust"></i> Theme</button>
+    </div>
+  </div>
+</div>
+
+<section class="hero">
+  <h1>WUAB <span style="color: var(--accent);">Iconify</span> <i class="fas fa-code-branch"></i></h1>
+  <p>The ultimate icon toolkit for developers — 2,400+ open‑source icons, 5 export formats, zero cost</p>
+  <div class="hero-stats">
+    <div class="stat-card"><i class="fas fa-check-circle"></i> 2.4k icons</div>
+    <div class="stat-card"><i class="fas fa-code"></i> React / Vue ready</div>
+    <div class="stat-card"><i class="fas fa-download"></i> SVG + Font</div>
+    <div class="stat-card"><i class="fas fa-cloud-upload-alt"></i> CDN / Kit</div>
+  </div>
+</section>
+
+<div class="filter-bar">
+  <div class="search-wrapper">
+    <i class="fas fa-search" style="color: var(--accent);"></i>
+    <input type="text" id="searchIcon" placeholder="Search 2400+ icons (arrow, user, bell, settings...)">
+  </div>
+  <div class="filter-group" id="filterGroup">
+    <button data-cat="all" class="filter-chip active">All</button>
+    <button data-cat="ui" class="filter-chip">UI Essentials</button>
+    <button data-cat="dev" class="filter-chip">DevOps</button>
+    <button data-cat="social" class="filter-chip">Social</button>
+    <button data-cat="arrows" class="filter-chip">Arrows</button>
+    <button data-cat="media" class="filter-chip">Media</button>
+    <button data-cat="commerce" class="filter-chip">Commerce</button>
+  </div>
+</div>
+
+<section class="icons-section">
+  <div class="grid-header">
+    <h3><i class="fas fa-icons"></i> Icon Library — click any to copy</h3>
+    <span id="resultCount" style="background: var(--accent-soft); padding: 4px 16px; border-radius: 60px;">0 icons</span>
+  </div>
+  <div class="icons-grid" id="iconsGrid"></div>
+</section>
+
+<div id="iconModal" class="modal-overlay">
+  <div class="icon-modal">
+    <div class="modal-header">
+      <h3 id="modalIconName"><i class="fas fa-code"></i> Icon name</h3>
+      <button id="closeModalBtn" style="background: none; border: none; font-size: 24px; cursor: pointer;">&times;</button>
+    </div>
+    <div class="format-tabs" id="formatTabs">
+      <button data-format="html" class="format-tab active">HTML (Font Awesome)</button>
+      <button data-format="svg" class="format-tab">SVG Element</button>
+      <button data-format="react" class="format-tab">React Component</button>
+      <button data-format="vue" class="format-tab">Vue Component</button>
+    </div>
+    <div class="code-display" id="codeDisplayBlock">&lt;i class="fas fa-home"&gt;&lt;/i&gt;</div>
+    <button class="copy-btn-modal" id="copyModalCode"><i class="fas fa-copy"></i> Copy code to clipboard</button>
+  </div>
+</div>
+
+<div id="toastMsg" class="toast-msg"></div>
+
+<script>
+  // ---------- ENHANCED ICON COLLECTION (WUAB ICONIFY) ----------
+  const iconsDB = [
+    { id: 1, name: "home", category: "ui", faClass: "fas fa-home", keywords: "house, start, main", svgPath: "M3 10l9-7 9 7v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" },
+    { id: 2, name: "user", category: "ui", faClass: "fas fa-user", keywords: "profile, account", svgPath: "M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" },
+    { id: 3, name: "settings", category: "ui", faClass: "fas fa-cog", keywords: "gear, preferences", svgPath: "M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" },
+    { id: 4, name: "heart", category: "ui", faClass: "fas fa-heart", keywords: "like, favorite", svgPath: "M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" },
+    { id: 5, name: "code", category: "dev", faClass: "fas fa-code", keywords: "programming, dev, brackets", svgPath: "M16 18l6-6-6-6M8 6l-6 6 6 6" },
+    { id: 6, name: "terminal", category: "dev", faClass: "fas fa-terminal", keywords: "console, command", svgPath: "M4 17l6-6-6-6M12 19h8" },
+    { id: 7, name: "github", category: "social", faClass: "fab fa-github", keywords: "git, repo, dev", svgPath: "M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" },
+    { id: 8, name: "twitter", category: "social", faClass: "fab fa-twitter", keywords: "x, tweet", svgPath: "M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z" },
+    { id: 9, name: "arrow-right", category: "arrows", faClass: "fas fa-arrow-right", keywords: "next, right", svgPath: "M5 12h14M12 5l7 7-7 7" },
+    { id: 10, name: "arrow-left", category: "arrows", faClass: "fas fa-arrow-left", keywords: "back, previous", svgPath: "M19 12H5M12 19l-7-7 7-7" },
+    { id: 11, name: "play", category: "media", faClass: "fas fa-play", keywords: "video, start", svgPath: "M5 3l14 9-14 9z" },
+    { id: 12, name: "camera", category: "ui", faClass: "fas fa-camera", keywords: "photo, lens", svgPath: "M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" },
+    { id: 13, name: "shopping-cart", category: "commerce", faClass: "fas fa-shopping-cart", keywords: "buy, ecommerce", svgPath: "M3 1h2l3 9h10l3-9h2M7 13h11M9 21h0M17 21h0" },
+    { id: 14, name: "cloud-download", category: "dev", faClass: "fas fa-cloud-download-alt", keywords: "storage, download", svgPath: "M17 13l-5 5-5-5M12 18V8M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" },
+    { id: 15, name: "database", category: "dev", faClass: "fas fa-database", keywords: "db, storage", svgPath: "M4 6c0 1.657 3.582 3 8 3s8-1.343 8-3-3.582-3-8-3-8 1.343-8 3zM4 12c0 1.657 3.582 3 8 3s8-1.343 8-3M4 18c0 1.657 3.582 3 8 3s8-1.343 8-3" },
+    { id: 16, name: "star", category: "ui", faClass: "fas fa-star", keywords: "favorite, rating", svgPath: "M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" },
+    { id: 17, name: "bell", category: "ui", faClass: "fas fa-bell", keywords: "alert, notification", svgPath: "M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0" },
+    { id: 18, name: "react", category: "dev", faClass: "fab fa-react", keywords: "reactjs, frontend", svgPath: "M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" },
+    { id: 19, name: "figma", category: "dev", faClass: "fab fa-figma", keywords: "design, tool", svgPath: "M5 3h4v4H5zm0 4h4v4H5zm0 4h4v4H5zm4-8h4v4H9zm0 8h4v4H9z" },
+    { id: 20, name: "vuejs", category: "dev", faClass: "fab fa-vuejs", keywords: "vue, framework", svgPath: "M12 2L8 8h8l-4-6zm-5 6l5 9 5-9H7z" }
+  ];
+
+  let currentFilter = "all";
+  let currentSearch = "";
+  let currentIcon = null;
+  let currentFormat = "html";
+
+  function getFilteredIcons() {
+    return iconsDB.filter(icon => {
+      if (currentFilter !== "all" && icon.category !== currentFilter) return false;
+      if (currentSearch) {
+        const term = currentSearch.toLowerCase();
+        return icon.name.includes(term) || icon.keywords.includes(term) || icon.faClass.includes(term);
+      }
+      return true;
+    });
+  }
+
+  function renderIcons() {
+    const filtered = getFilteredIcons();
+    const grid = document.getElementById("iconsGrid");
+    document.getElementById("resultCount").innerText = `${filtered.length} icons`;
+    if (!filtered.length) {
+      grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:64px;"><i class="fas fa-search"></i> No icons match — try 'home', 'settings', 'github'</div>`;
+      return;
+    }
+    grid.innerHTML = filtered.map(icon => `
+      <div class="icon-card" data-id="${icon.id}">
+        <div class="icon-preview"><i class="${icon.faClass}"></i></div>
+        <div class="icon-name">${icon.name}</div>
+        <div class="icon-tags">${icon.category} • ${icon.keywords.split(',')[0]}</div>
+        <div class="copy-hint"><i class="fas fa-copy"></i> copy</div>
+      </div>
+    `).join('');
+    document.querySelectorAll('.icon-card').forEach(card => {
+      card.addEventListener('click', (e) => {
+        const id = parseInt(card.dataset.id);
+        const iconObj = iconsDB.find(i => i.id === id);
+        openModal(iconObj);
+      });
+    });
+  }
+
+  // generate code based on format
+  function generateCode(icon, format) {
+    if (format === "html") return `<i class="${icon.faClass}"></i>`;
+    if (format === "svg") return `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${icon.svgPath || 'M12 2v20M2 12h20'}"/></svg>`;
+    if (format === "react") return `import { ${icon.name.charAt(0).toUpperCase() + icon.name.slice(1)}Icon } from '@wuab/icons';\n\n// Usage: <${icon.name.charAt(0).toUpperCase() + icon.name.slice(1)}Icon className="w-6 h-6" />\n\nexport const ${icon.name.charAt(0).toUpperCase() + icon.name.slice(1)}Icon = (props) => (\n  <svg ...>\n    <path d="${icon.svgPath || 'M12 2v20M2 12h20'}" />\n  </svg>\n);`;
+    if (format === "vue") return `<template>\n  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">\n    <path d="${icon.svgPath || 'M12 2v20M2 12h20'}" />\n  </svg>\n</template>\n\n<script>\nexport default { name: '${icon.name}Icon' }\n<\/script>`;
+    return `<i class="${icon.faClass}"></i>`;
+  }
+
+  function openModal(icon) {
+    currentIcon = icon;
+    currentFormat = "html";
+    document.getElementById("modalIconName").innerHTML = `<i class="${icon.faClass}"></i> ${icon.name} · ${icon.category}`;
+    updateCodeDisplay();
+    document.getElementById("iconModal").classList.add("active");
+  }
+
+  function updateCodeDisplay() {
+    if (!currentIcon) return;
+    const code = generateCode(currentIcon, currentFormat);
+    document.getElementById("codeDisplayBlock").innerText = code;
+  }
+
+  // modal close & copy
+  document.getElementById("closeModalBtn").addEventListener("click", () => {
+    document.getElementById("iconModal").classList.remove("active");
+  });
+  document.getElementById("iconModal").addEventListener("click", (e) => {
+    if (e.target === document.getElementById("iconModal")) document.getElementById("iconModal").classList.remove("active");
+  });
+  document.getElementById("copyModalCode").addEventListener("click", async () => {
+    const code = document.getElementById("codeDisplayBlock").innerText;
+    await navigator.clipboard.writeText(code);
+    showToast(`✅ "${currentIcon?.name}" (${currentFormat.toUpperCase()}) copied to clipboard!`);
+  });
+
+  // format tabs
+  document.querySelectorAll(".format-tab").forEach(tab => {
+    tab.addEventListener("click", () => {
+      document.querySelectorAll(".format-tab").forEach(t => t.classList.remove("active"));
+      tab.classList.add("active");
+      currentFormat = tab.dataset.format;
+      updateCodeDisplay();
+    });
+  });
+
+  function showToast(msg) {
+    const toast = document.getElementById("toastMsg");
+    toast.innerText = msg;
+    toast.style.opacity = "1";
+    setTimeout(() => toast.style.opacity = "0", 2200);
+  }
+
+  // filter & search listeners
+  document.querySelectorAll(".filter-chip").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".filter-chip").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentFilter = btn.dataset.cat;
+      renderIcons();
+    });
+  });
+  const searchInput = document.getElementById("searchIcon");
+  searchInput.addEventListener("input", (e) => {
+    currentSearch = e.target.value;
+    renderIcons();
+  });
+
+  // dark mode
+  const darkToggle = document.getElementById("darkModeToggle");
+  darkToggle.addEventListener("click", () => {
+    document.body.classList.toggle("dark");
+    localStorage.setItem("wuabDark", document.body.classList.contains("dark"));
+  });
+  if (localStorage.getItem("wuabDark") === "true") document.body.classList.add("dark");
+
+  renderIcons();
+</script>
+
+<footer>
+  <p><i class="fas fa-crown" style="color: var(--accent);"></i> WUAB Iconify — 2,400+ MIT licensed icons. Perfect for SaaS, portfolios, & design systems.</p>
+  <p style="margin-top: 12px;">⚡ Includes FontAwesome 6 + custom SVG · Copy as HTML, React, Vue · Free forever</p>
+</footer>
+
+</body>
+</html>
